@@ -16,7 +16,7 @@ leader: shakiba-davari
 
 # Contact. Leave a value empty ("") to hide that option on the site.
 # Email is shown only after a visitor clicks a button, which blocks most spam bots.
-email_user: "sdavarivarin"   # the part before @ in your KSU email
+email_user: "sdavarin"   # the part before @ in your KSU email
 email_domain: kennesaw.edu
 contact_form_url: ""      # Microsoft Forms "share" link (see admin/04_CONTACT_FORM_AND_CALENDAR.md)
 availability_url: ""      # Outlook published calendar link that shows free/busy only
