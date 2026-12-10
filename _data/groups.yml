@@ -1,0 +1,23 @@
+# Member groups, in the order they appear on the People page.
+# "id" is what you type for "group:" in a person file.
+- id: leader
+  label: Lab Leader
+  single: Lab Leader
+- id: postdoc
+  label: Postdoctoral Researchers
+  single: Postdoctoral Researcher
+- id: phd
+  label: PhD Students
+  single: PhD Student
+- id: ms
+  label: MS Students
+  single: MS Student
+- id: undergrad
+  label: Undergraduate Researchers
+  single: Undergraduate Researcher
+- id: visiting
+  label: Visiting Researchers
+  single: Visiting Researcher
+- id: alumni
+  label: Alumni
+  single: Alumni

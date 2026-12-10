@@ -1,0 +1,44 @@
+# Main lab settings. Change these in one place and the whole site updates.
+
+short_name: PieXR
+full_name: Pervasive Intelligence & Everyday eXtended Reality Lab
+tagline: We build XR systems that understand context and adapt to people in everyday life.
+university: Kennesaw State University
+university_url: https://www.kennesaw.edu
+department: Department of Software Engineering and Game Development
+department_url: https://campus.kennesaw.edu/colleges-departments/ccse/academics/software-engineering-and-game-development/index.php
+college: College of Computing and Software Engineering
+college_url: https://campus.kennesaw.edu/colleges-departments/ccse/index.php
+address: "1100 South Marietta Parkway, Marietta, GA 30060"
+
+# The person file (in _people/) for the lab leader.
+leader: shakiba-davari
+
+# Contact. Leave a value empty ("") to hide that option on the site.
+# Email is shown only after a visitor clicks a button, which blocks most spam bots.
+email_user: "sdavarivarin"   # the part before @ in your KSU email
+email_domain: kennesaw.edu
+contact_form_url: ""      # Microsoft Forms "share" link (see admin/04_CONTACT_FORM_AND_CALENDAR.md)
+availability_url: ""      # Outlook published calendar link that shows free/busy only
+
+# PhD hiring. Set open to false to hide the hiring notice everywhere.
+phd_hiring:
+  open: true
+  term: Fall 2027
+  subject_tag: "[PieXR PhD 2027]"
+  program_name: PhD in Computer Science
+  program_url: https://campus.kennesaw.edu/colleges-departments/ccse/degrees-programs/graduate/phd-computer-science/index.php
+
+# Research areas shown on the home page. Edit freely.
+research_areas:
+  - title: Context-aware XR
+    text: Headsets that sense where you are, what you are doing, and who is around, and then adapt.
+  - title: Adaptive interfaces
+    text: Where should virtual content go as you walk, talk, and work? We design and test placement strategies.
+  - title: Everyday and social XR
+    text: XR that fits real life, including conversations, shared spaces, and daily tasks.
+  - title: Applied AI for XR
+    text: Using AI and machine learning to infer context and make XR assistants truly useful.
+
+social:
+  github: https://github.com/PieXR

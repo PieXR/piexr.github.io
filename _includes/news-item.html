@@ -1,0 +1,7 @@
+{% assign n = include.item %}
+{% assign body = n.content | strip_html | strip %}
+<li class="news-item">
+  <p class="news-meta"><time datetime="{{ n.date | date_to_xmlschema }}">{{ n.date | date: "%B %-d, %Y" }}</time>{% if n.category %} <span class="tag tag-{{ n.category }}">{{ site.data.categories[n.category] | default: n.category }}</span>{% endif %}</p>
+  <p class="news-title">{% if body != "" %}<a href="{{ n.url | relative_url }}">{{ n.title }}</a>{% else %}{{ n.title }}{% endif %}</p>
+  {% if n.summary %}<p class="news-summary">{{ n.summary }}</p>{% endif %}
+</li>

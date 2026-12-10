@@ -1,0 +1,15 @@
+---
+layout: page
+title: Publications
+permalink: /publications/
+intro: "Names of lab members link to their pages."
+---
+{% assign pubs = site.publications | sort: "year", "last" | reverse %}
+{% assign years = pubs | group_by: "year" %}
+{% for y in years %}
+<section class="group">
+  <h2>{% if y.name == "" or y.name == nil %}Other{% else %}{{ y.name }}{% endif %}</h2>
+  <ul class="pub-list">{% for pub in y.items %}{% include pub-item.html pub=pub %}{% endfor %}</ul>
+</section>
+{% endfor %}
+{% if pubs.size == 0 %}<p>Publications are coming soon.</p>{% endif %}

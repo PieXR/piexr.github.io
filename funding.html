@@ -1,0 +1,11 @@
+---
+layout: page
+title: Grants and awards
+permalink: /funding/
+intro: "Support for our research, and awards earned by lab members."
+---
+{% assign ongoing = site.funding | where_exp: "x", "x.status != 'completed'" | sort: "start" | reverse %}
+{% assign done = site.funding | where: "status", "completed" | sort: "start" | reverse %}
+{% if ongoing.size > 0 %}<section class="group"><h2>Current</h2><ul class="pub-list">{% for f in ongoing %}{% include funding-item.html item=f %}{% endfor %}</ul></section>{% endif %}
+{% if done.size > 0 %}<section class="group"><h2>Past</h2><ul class="pub-list">{% for f in done %}{% include funding-item.html item=f %}{% endfor %}</ul></section>{% endif %}
+{% if site.funding.size == 0 %}<p>Coming soon.</p>{% endif %}

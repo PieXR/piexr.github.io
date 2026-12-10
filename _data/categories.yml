@@ -1,0 +1,11 @@
+# News categories. Use the id (left side) in a news file.
+paper: Paper accepted
+talk: Talk or presentation
+defense: Defense
+award: Award
+scholarship: Scholarship
+grant: Grant
+hiring: Opportunity
+welcome: New member
+event: Event
+other: News

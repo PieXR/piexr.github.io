@@ -1,0 +1,9 @@
+{% assign h = site.data.lab.phd_hiring %}
+{% if h.open %}
+<aside class="hiring-band" aria-label="Open position">
+  <div class="wrap hiring-row">
+    <p><strong>We are hiring a PhD student for {{ h.term }}.</strong> Strong CS and programming skills required. AI/ML or Unity/XR experience is a plus.</p>
+    <a class="btn btn-ink" href="{{ '/join/#phd' | relative_url }}">How to apply</a>
+  </div>
+</aside>
+{% endif %}

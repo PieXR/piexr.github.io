@@ -1,0 +1,19 @@
+---
+layout: default
+---
+<article class="wrap news-post">
+  <p class="crumb"><a href="{{ '/news/' | relative_url }}">News</a></p>
+  <header class="page-head">
+    <p class="news-meta"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time>{% if page.category %} <span class="tag tag-{{ page.category }}">{{ site.data.categories[page.category] | default: page.category }}</span>{% endif %}</p>
+    <h1>{{ page.title }}</h1>
+    {% if page.summary %}<p class="lede">{{ page.summary }}</p>{% endif %}
+  </header>
+  {% if page.image and page.image != "" %}<img class="teaser" src="{{ page.image | relative_url }}" alt="{{ page.image_alt | default: page.title }}">{% endif %}
+  <div class="prose">{{ content }}</div>
+  {% capture rel %}
+    {%- for s in page.people -%}{%- assign m = site.people | where: "slug", s | first -%}{%- if m -%}<a href="{{ m.url | relative_url }}">{{ m.name }}</a>{%- endif -%}{%- endfor -%}
+    {%- for s in page.projects -%}{%- assign pr = site.projects | where: "slug", s | first -%}{%- if pr -%}<a href="{{ pr.url | relative_url }}">{{ pr.title }}</a>{%- endif -%}{%- endfor -%}
+  {% endcapture %}
+  {% assign rel = rel | strip %}
+  {% if rel != "" %}<p class="link-row">{{ rel }}</p>{% endif %}
+</article>

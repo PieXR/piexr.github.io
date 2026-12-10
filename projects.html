@@ -1,0 +1,14 @@
+---
+layout: page
+title: Projects
+permalink: /projects/
+---
+{% assign ongoing = site.projects | where_exp: "x", "x.status != 'past'" | sort: "title" %}
+{% assign past = site.projects | where: "status", "past" | sort: "title" %}
+{% if ongoing.size > 0 %}
+<section class="group"><h2>Ongoing</h2><ul class="project-grid">{% for pr in ongoing %}{% include project-card.html project=pr %}{% endfor %}</ul></section>
+{% endif %}
+{% if past.size > 0 %}
+<section class="group"><h2>Past</h2><ul class="project-grid">{% for pr in past %}{% include project-card.html project=pr %}{% endfor %}</ul></section>
+{% endif %}
+{% if site.projects.size == 0 %}<p>Projects are coming soon.</p>{% endif %}

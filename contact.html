@@ -1,0 +1,39 @@
+---
+layout: page
+title: Contact
+permalink: /contact/
+---
+{% assign lab = site.data.lab %}
+{% assign leader = site.people | where: "slug", lab.leader | first %}
+<div class="contact-grid">
+  <section>
+    <h2>Send a message</h2>
+    {% if lab.contact_form_url != "" %}
+      <p>The quickest way to reach us. Messages go straight to the lab leader.</p>
+      <p><a class="btn btn-xr" href="{{ lab.contact_form_url }}">Open the contact form</a></p>
+    {% else %}
+      <p>Our contact form is coming soon.</p>
+    {% endif %}
+    {% if lab.email_user != "" %}
+      <p>Prefer email?</p>
+      <p>{% include email-button.html %}</p>
+    {% endif %}
+    {% if lab.phd_hiring.open %}
+      <p><strong>Applying for the {{ lab.phd_hiring.term }} PhD position?</strong> Please follow the steps on the <a href="{{ '/join/#phd' | relative_url }}">Join page</a>.</p>
+    {% endif %}
+    {% if lab.availability_url != "" %}
+      <p><a href="{{ lab.availability_url }}">See my free times</a></p>
+    {% endif %}
+  </section>
+  <section>
+    <h2>Mailing address</h2>
+    <address>
+      {% if leader %}{{ leader.name }}<br>{% endif %}
+      {{ lab.short_name }} Lab<br>
+      {{ lab.department }}<br>
+      {{ lab.college }}<br>
+      {{ lab.university }}<br>
+      {{ lab.address }}
+    </address>
+  </section>
+</div>

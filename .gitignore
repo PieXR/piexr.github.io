@@ -1,0 +1,8 @@
+# Files made when you preview the site on your computer. Do not upload these.
+_site/
+.jekyll-cache/
+.sass-cache/
+.bundle/
+vendor/
+Gemfile.lock
+.DS_Store

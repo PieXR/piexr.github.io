@@ -1,0 +1,53 @@
+---
+layout: default
+---
+{% assign me = page.slug %}
+{% assign pubs = site.publications | where_exp: "x", "x.projects contains me" | sort: "year", "last" | reverse %}
+{% assign news = site.news | where_exp: "x", "x.projects contains me" | sort: "date" | reverse %}
+{% assign funding = site.funding | where_exp: "x", "x.projects contains me" %}
+<div class="wrap project">
+  <p class="crumb"><a href="{{ '/projects/' | relative_url }}">Projects</a></p>
+  <header class="page-head">
+    <h1>{{ page.title }}</h1>
+    {% if page.summary %}<p class="lede">{{ page.summary }}</p>{% endif %}
+    <p class="small">{% if page.status == "past" %}Completed{% else %}Ongoing{% endif %}{% if page.start %}, {{ page.start }}{% if page.end %} to {{ page.end }}{% endif %}{% endif %}</p>
+  </header>
+  {% if page.teaser and page.teaser != "" %}<img class="teaser" src="{{ page.teaser | relative_url }}" alt="{{ page.teaser_alt | default: page.title }}">{% endif %}
+
+  {% assign body = content | strip_html | strip %}
+  {% if body != "" %}<section class="prose">{{ content }}</section>{% endif %}
+
+  {% if page.videos and page.videos.size > 0 %}
+  <section><h2>Videos</h2>
+    {% for v in page.videos %}
+      <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/{{ v.id }}" title="{{ v.title | default: page.title }}" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+    {% endfor %}
+  </section>
+  {% endif %}
+
+  {% if page.links %}
+    {% capture plinks %}{%- for l in page.links -%}{%- if l[1] and l[1] != "" -%}<a href="{{ l[1] }}">{{ l[0] | capitalize }}</a>{%- endif -%}{%- endfor -%}{% endcapture %}
+    {% assign plinks = plinks | strip %}
+    {% if plinks != "" %}<p class="link-row">{{ plinks }}</p>{% endif %}
+  {% endif %}
+
+  {% if page.people and page.people.size > 0 %}
+  <section><h2>People</h2>
+    <ul class="people-grid people-grid-sm">
+      {% for s in page.people %}{% assign p = site.people | where: "slug", s | first %}{% if p %}{% include person-card.html person=p %}{% endif %}{% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+
+  {% if pubs.size > 0 %}
+  <section><h2>Publications</h2><ul class="pub-list">{% for pub in pubs %}{% include pub-item.html pub=pub %}{% endfor %}</ul></section>
+  {% endif %}
+
+  {% if funding.size > 0 %}
+  <section><h2>Funding</h2><ul class="pub-list">{% for f in funding %}{% include funding-item.html item=f %}{% endfor %}</ul></section>
+  {% endif %}
+
+  {% if news.size > 0 %}
+  <section><h2>News</h2><ul class="news-list">{% for n in news %}{% include news-item.html item=n %}{% endfor %}</ul></section>
+  {% endif %}
+</div>

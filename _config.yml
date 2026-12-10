@@ -1,0 +1,52 @@
+# PieXR lab website settings.
+# After piexr.kennesaw.edu is approved, change "url" below to https://piexr.kennesaw.edu
+
+title: PieXR Lab
+description: "Pervasive Intelligence & Everyday eXtended Reality Lab at Kennesaw State University."
+url: "https://piexr.github.io"
+baseurl: ""
+repository: PieXR/PieXR.github.io   # lets the site build on your own computer
+lang: en
+logo: /assets/img/logo/piexr-logo-main.png
+
+collections:
+  people:
+    output: true
+    permalink: /people/:name/
+  projects:
+    output: true
+    permalink: /projects/:name/
+  news:
+    output: true
+    permalink: /news/:name/
+  publications:
+    output: false
+  funding:
+    output: false
+
+defaults:
+  - scope: { type: people }
+    values: { layout: person }
+  - scope: { type: projects }
+    values: { layout: project }
+  - scope: { type: news }
+    values: { layout: news-item }
+  - scope: { path: "" }
+    values: { layout: default }
+
+plugins:
+  - jekyll-seo-tag
+  - jekyll-sitemap
+
+exclude:
+  - admin/
+  - templates/
+  - README.md
+  - CONTRIBUTING.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor/
+  - .bundle/
+  - .jekyll-cache/
+  - _site/
+  - assets/img/logo/originals/

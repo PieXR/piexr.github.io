@@ -1,0 +1,33 @@
+name: Request a website change
+description: Ask the website manager to add or fix something.
+title: "Website change: "
+labels: ["website"]
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What kind of change?
+      options:
+        - Update my profile
+        - Add a new member
+        - Add or update a project
+        - Add a paper
+        - Add a news post
+        - Fix a mistake
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: Paste the text you want on the site, and any links. Attach images here if needed.
+    validations:
+      required: true
+  - type: checkboxes
+    id: consent
+    attributes:
+      label: Permission
+      options:
+        - label: Everyone named or shown in photos has agreed to be on the website.
+          required: true

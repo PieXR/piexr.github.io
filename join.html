@@ -1,0 +1,78 @@
+---
+layout: page
+title: Join PieXR
+permalink: /join/
+intro: "We welcome curious, driven students who want to build and study XR and AI systems for everyday life."
+---
+{% assign lab = site.data.lab %}
+{% assign h = lab.phd_hiring %}
+
+<nav class="jump" aria-label="On this page">
+  {% if h.open %}<a href="#phd">PhD position</a>{% endif %}
+  <a href="#values">What we look for</a>
+  <a href="#grad">Graduate students</a>
+  <a href="#undergrad">Undergraduates</a>
+</nav>
+
+{% if h.open %}
+<section id="phd" class="callout">
+  <h2>PhD position for {{ h.term }}</h2>
+  <p>I am looking for one PhD student to start in {{ h.term }}.</p>
+  <h3>You need</h3>
+  <ul>
+    <li>A strong computer science and programming background (required).</li>
+    <li>Experience in applied AI/ML, or in Unity, game, or XR development. Not required, but a big plus.</li>
+  </ul>
+  <h3>How to apply</h3>
+  <ol>
+    <li>Apply to the <a href="{{ h.program_url }}">{{ h.program_name }}</a> at Kennesaw State.</li>
+    <li>Email me with the subject <strong>{{ h.subject_tag }} Your Name</strong>. Include:
+      <ul>
+        <li>Your CV as a PDF.</li>
+        <li>One paragraph, written by you without AI tools, on what you understand about my research and how your past work or interests connect to it.</li>
+        <li>Two or three one-hour time slots for an interview{% if lab.availability_url != "" %}, picked from <a href="{{ lab.availability_url }}">my free times</a>{% endif %}.</li>
+      </ul>
+    </li>
+  </ol>
+  <p class="btn-row">{% include email-button.html label="Show email for PhD applications" subject=h.subject_tag class="btn-xr" %}
+  {% if lab.availability_url != "" %}<a class="btn btn-quiet" href="{{ lab.availability_url }}">See my free times</a>{% endif %}</p>
+  <p class="small">Emails that follow these steps get priority.</p>
+</section>
+{% endif %}
+
+<section id="values">
+  <h2>What we look for</h2>
+  <ul>
+    <li><strong>Clear, timely communication.</strong> Stay in touch and reply on time. This is about being reachable, not about English level.</li>
+    <li><strong>Self-motivation.</strong> You take ownership, ask for help early, and keep moving.</li>
+    <li><strong>Strong CS and programming skills.</strong> AI/ML or Unity/XR experience is a plus.</li>
+  </ul>
+</section>
+
+<section id="grad">
+  <h2>Graduate students (MS and PhD)</h2>
+  <p><strong>Not at KSU yet?</strong> Apply to a <a href="https://campus.kennesaw.edu/colleges-departments/ccse/degrees-programs/graduate/index.php">CCSE graduate program</a> first. Then contact me and tell me which program you applied to.</p>
+  <p><strong>Already a KSU graduate student?</strong> Send a message with your program, your research interests, and a link to your CV or past work.</p>
+</section>
+
+<section id="undergrad">
+  <h2>Undergraduates</h2>
+  <p>Research is a great way to build real skills and a strong portfolio. You can join as a volunteer, for research credit if your program allows it, or as a paid assistant when funding is available.</p>
+  <p>In your message, tell us:</p>
+  <ul>
+    <li>Your year and major.</li>
+    <li>Programming courses you have taken.</li>
+    <li>Skills you have, such as Unity, C#, Python, or machine learning.</li>
+    <li>How many hours per week you can give.</li>
+    <li>A link to your work, such as GitHub, a portfolio, or itch.io.</li>
+  </ul>
+  <p>See also <a href="https://campus.kennesaw.edu/colleges-departments/ccse/research/research-experience-undergraduate.php">CCSE research experiences for undergraduates</a>.</p>
+</section>
+
+<section>
+  <h2>Get in touch</h2>
+  <p class="btn-row">
+    {% if lab.contact_form_url != "" %}<a class="btn btn-xr" href="{{ lab.contact_form_url }}">Send us a message</a>{% endif %}
+    <a class="btn btn-quiet" href="{{ '/contact/' | relative_url }}">Contact page</a>
+  </p>
+</section>

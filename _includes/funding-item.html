@@ -1,0 +1,11 @@
+{% assign f = include.item %}
+<li class="funding-item">
+  <p class="fund-title">{% if f.link and f.link != "" %}<a href="{{ f.link }}">{{ f.title }}</a>{% else %}{{ f.title }}{% endif %}</p>
+  <p class="fund-meta">{{ f.sponsor }}{% if f.role %}. {{ f.role }}{% endif %}{% if f.start %}. {{ f.start }}{% if f.end %} to {{ f.end }}{% endif %}{% endif %}{% if f.amount and f.amount != "" %}. {{ f.amount }}{% endif %}</p>
+  {% capture rel %}
+    {%- for s in f.people -%}{%- assign m = site.people | where: "slug", s | first -%}{%- if m -%}<a href="{{ m.url | relative_url }}">{{ m.name }}</a>{%- endif -%}{%- endfor -%}
+    {%- for s in f.projects -%}{%- assign pr = site.projects | where: "slug", s | first -%}{%- if pr -%}<a href="{{ pr.url | relative_url }}">{{ pr.title }}</a>{%- endif -%}{%- endfor -%}
+  {% endcapture %}
+  {% assign rel = rel | strip %}
+  {% if rel != "" %}<p class="pub-links">{{ rel }}</p>{% endif %}
+</li>

@@ -1,0 +1,10 @@
+{% comment %} Spam-safe email button. The address is stored reversed and only built after a click. {% endcomment %}
+{% assign lab = site.data.lab %}
+{% if lab.email_user and lab.email_user != "" %}
+  {% assign ru = lab.email_user | split: "" | reverse | join: "" %}
+  {% assign rd = lab.email_domain | split: "" | reverse | join: "" %}
+  <span class="email-wrap">
+    <button type="button" class="btn {{ include.class | default: 'btn-quiet' }} js-email" data-u="{{ ru }}" data-d="{{ rd }}" data-subject="{{ include.subject | escape }}">{{ include.label | default: "Show email address" }}</button>
+    <noscript><span class="small">Turn on JavaScript to see the email address, or use the contact form.</span></noscript>
+  </span>
+{% endif %}

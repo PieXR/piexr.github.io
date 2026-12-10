@@ -1,0 +1,8 @@
+{% assign pr = include.project %}
+<li class="project-card">
+  <a href="{{ pr.url | relative_url }}">
+    {% if pr.teaser and pr.teaser != "" %}<img src="{{ pr.teaser | relative_url }}" alt="{{ pr.teaser_alt | default: pr.title }}" loading="lazy">{% endif %}
+    <span class="proj-title">{{ pr.title }}</span>
+    {% if pr.summary %}<span class="proj-summary">{{ pr.summary }}</span>{% endif %}
+  </a>
+</li>

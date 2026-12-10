@@ -1,0 +1,20 @@
+# Top menu. A link with "collection" is hidden until that collection has at least one item.
+- title: People
+  url: /people/
+  collection: people
+- title: Projects
+  url: /projects/
+  collection: projects
+- title: Publications
+  url: /publications/
+  collection: publications
+- title: News
+  url: /news/
+  collection: news
+- title: Funding
+  url: /funding/
+  collection: funding
+- title: Join us
+  url: /join/
+- title: Contact
+  url: /contact/

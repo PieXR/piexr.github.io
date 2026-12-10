@@ -1,0 +1,20 @@
+{% assign lab = site.data.lab %}
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <img src="{{ '/assets/img/logo/piexr-logo-main.png' | relative_url }}" alt="PieXR, Pervasive Intelligence and Everyday XR Lab" width="120" height="112">
+    </div>
+    <div>
+      <p class="footer-name">{{ lab.full_name }}</p>
+      <p><a href="{{ lab.department_url }}">{{ lab.department }}</a><br>
+         <a href="{{ lab.college_url }}">{{ lab.college }}</a><br>
+         <a href="{{ lab.university_url }}">{{ lab.university }}</a></p>
+    </div>
+    <div>
+      <p><a href="{{ '/join/' | relative_url }}">Join us</a><br>
+         <a href="{{ '/contact/' | relative_url }}">Contact</a><br>
+         <a href="{{ lab.social.github }}">GitHub</a></p>
+      <p class="small">&copy; {{ site.time | date: '%Y' }} {{ lab.short_name }} Lab, {{ lab.university }}</p>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,8 @@
+---
+layout: page
+title: News
+permalink: /news/
+---
+{% assign news = site.news | sort: "date" | reverse %}
+<ul class="news-list">{% for n in news %}{% include news-item.html item=n %}{% endfor %}</ul>
+{% if news.size == 0 %}<p>News is coming soon.</p>{% endif %}

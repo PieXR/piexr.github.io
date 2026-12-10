@@ -1,0 +1,10 @@
+{% assign p = include.person %}
+{% assign g = site.data.groups | where: "id", p.group | first %}
+<li class="person-card">
+  <a href="{{ p.url | relative_url }}">
+    {% include avatar.html person=p %}
+    <span class="pc-name">{{ p.name }}</span>
+    <span class="pc-role">{% if p.position and p.position != "" %}{{ p.position }}{% else %}{{ g.single }}{% endif %}</span>
+    {% if p.lab_roles and p.lab_roles.size > 0 %}<span class="pc-lab-roles">{{ p.lab_roles | join: ", " }}</span>{% endif %}
+  </a>
+</li>

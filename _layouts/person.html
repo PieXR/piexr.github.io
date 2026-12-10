@@ -1,0 +1,61 @@
+---
+layout: default
+---
+{% assign me = page.slug %}
+{% assign g = site.data.groups | where: "id", page.group | first %}
+{% assign my_projects = site.projects | where_exp: "x", "x.people contains me" %}
+{% assign my_pubs = site.publications | where_exp: "x", "x.people contains me" | sort: "year", "last" | reverse %}
+{% assign my_news = site.news | where_exp: "x", "x.people contains me" | sort: "date" | reverse %}
+{% assign my_funding = site.funding | where_exp: "x", "x.people contains me" %}
+<div class="wrap person">
+  <p class="crumb"><a href="{{ '/people/' | relative_url }}">People</a></p>
+  <div class="person-head">
+    {% include avatar.html person=page variant="lg" %}
+    <div>
+      <h1>{{ page.name }}</h1>
+      <p class="person-role">{% if page.position and page.position != "" %}{{ page.position }}{% else %}{{ g.single }}{% endif %}</p>
+      {% if page.lab_roles and page.lab_roles.size > 0 %}<p class="person-lab-roles">{{ page.lab_roles | join: ", " }}</p>{% endif %}
+      {% if page.group == "alumni" %}
+        <p class="alumni-line">{% if page.was %}In PieXR: {{ page.was }}{% if page.years %} ({{ page.years }}){% endif %}.{% endif %} {% if page.now %}Now: {{ page.now }}.{% endif %}</p>
+      {% endif %}
+      {% capture plinks %}
+        {%- if page.links.website and page.links.website != "" -%}<a href="{{ page.links.website }}">Website</a>{%- endif -%}
+        {%- if page.links.scholar and page.links.scholar != "" -%}<a href="{{ page.links.scholar }}">Google Scholar</a>{%- endif -%}
+        {%- if page.links.cv and page.links.cv != "" -%}<a href="{{ page.links.cv | relative_url }}">CV</a>{%- endif -%}
+        {%- if page.links.github and page.links.github != "" -%}<a href="{{ page.links.github }}">GitHub</a>{%- endif -%}
+        {%- if page.links.linkedin and page.links.linkedin != "" -%}<a href="{{ page.links.linkedin }}">LinkedIn</a>{%- endif -%}
+        {%- if page.links.orcid and page.links.orcid != "" -%}<a href="{{ page.links.orcid }}">ORCID</a>{%- endif -%}
+      {% endcapture %}
+      {% assign plinks = plinks | strip %}
+      {% if plinks != "" %}<p class="link-row">{{ plinks }}</p>{% endif %}
+      {% if page.slug == site.data.lab.leader %}<p class="link-row"><a href="{{ '/contact/' | relative_url }}">Contact</a></p>{% endif %}
+    </div>
+  </div>
+
+  {% assign body = content | strip_html | strip %}
+  {% if body != "" %}<section class="prose">{{ content }}</section>{% endif %}
+
+  {% if page.interests and page.interests.size > 0 %}
+  <section><h2>Research interests</h2><p>{{ page.interests | join: ", " }}</p></section>
+  {% endif %}
+
+  {% if page.education and page.education.size > 0 %}
+  <section><h2>Education</h2><ul class="plain">{% for e in page.education %}<li>{{ e }}</li>{% endfor %}</ul></section>
+  {% endif %}
+
+  {% if my_projects.size > 0 %}
+  <section><h2>Projects</h2><ul class="project-grid">{% for pr in my_projects %}{% include project-card.html project=pr %}{% endfor %}</ul></section>
+  {% endif %}
+
+  {% if my_pubs.size > 0 %}
+  <section><h2>Publications</h2><ul class="pub-list">{% for pub in my_pubs %}{% include pub-item.html pub=pub %}{% endfor %}</ul></section>
+  {% endif %}
+
+  {% if my_funding.size > 0 %}
+  <section><h2>Grants and awards</h2><ul class="pub-list">{% for f in my_funding %}{% include funding-item.html item=f %}{% endfor %}</ul></section>
+  {% endif %}
+
+  {% if my_news.size > 0 %}
+  <section><h2>News</h2><ul class="news-list">{% for n in my_news %}{% include news-item.html item=n %}{% endfor %}</ul></section>
+  {% endif %}
+</div>

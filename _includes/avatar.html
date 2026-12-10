@@ -1,0 +1,8 @@
+{% comment %} Shows a person's photo, or their initials if there is no photo. Use: include avatar.html person=p variant="lg" {% endcomment %}
+{% assign p = include.person %}
+{% if p.photo and p.photo != "" %}
+  <img class="avatar avatar-{{ include.variant | default: 'md' }}" src="{{ p.photo | relative_url }}" alt="Photo of {{ p.name }}" loading="lazy">
+{% else %}
+  {% assign parts = p.name | split: " " %}
+  <span class="avatar avatar-{{ include.variant | default: 'md' }} avatar-initials" aria-hidden="true">{{ parts.first | slice: 0 }}{{ parts.last | slice: 0 }}</span>
+{% endif %}

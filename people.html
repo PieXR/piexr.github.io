@@ -1,0 +1,24 @@
+---
+layout: page
+title: People
+permalink: /people/
+---
+{% for g in site.data.groups %}
+  {% assign members = site.people | where: "group", g.id | sort: "name" %}
+  {% if members.size > 0 %}
+  <section class="group">
+    <h2>{{ g.label }}</h2>
+    {% if g.id == "alumni" %}
+      <ul class="alumni-list">
+        {% for p in members %}
+        <li><a href="{{ p.url | relative_url }}">{{ p.name }}</a>{% if p.was %}, {{ p.was }}{% endif %}{% if p.years %} ({{ p.years }}){% endif %}{% if p.now %}. Now: {{ p.now }}{% endif %}</li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <ul class="people-grid{% if g.id == 'leader' %} people-grid-lead{% endif %}">
+        {% for p in members %}{% include person-card.html person=p %}{% endfor %}
+      </ul>
+    {% endif %}
+  </section>
+  {% endif %}
+{% endfor %}

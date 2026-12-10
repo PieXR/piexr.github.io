@@ -1,9 +1,76 @@
-<!DOCTYPE html>
-<html>
-  <head>
-    <title>PieXR Lab</title>
-  </head>
-  <body>
-    <p>Hello, World!</p>
-  </body>
-</html>
+---
+layout: default
+title: Home
+---
+{% assign lab = site.data.lab %}
+{% assign leader = site.people | where: "slug", lab.leader | first %}
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-text">
+      <h1>Pervasive Intelligence &amp; Everyday eXtended Reality</h1>
+      <p class="lede">{{ lab.tagline }}</p>
+      <p class="hero-where">A research lab in the <a href="{{ lab.department_url }}">{{ lab.department }}</a> at {{ lab.university }}.</p>
+      <p class="btn-row">
+        <a class="btn btn-xr" href="{{ '/join/' | relative_url }}">Join the lab</a>
+        {% if site.publications.size > 0 %}<a class="btn btn-quiet" href="{{ '/publications/' | relative_url }}">Read our work</a>{% endif %}
+      </p>
+    </div>
+    <div class="hero-art">
+      <div class="wedge" aria-hidden="true"></div>
+      <img src="{{ '/assets/img/logo/piexr-logo-fun.png' | relative_url }}" alt="PieXR mascot: a pie slice wearing an XR headset, tagged by AI labels for party and work" width="831" height="807">
+    </div>
+  </div>
+</section>
+
+{% include hiring-band.html %}
+
+<section class="wrap block">
+  <h2>What we study</h2>
+  <ul class="areas">
+    {% for a in lab.research_areas %}
+    <li><h3>{{ a.title }}</h3><p>{{ a.text }}</p></li>
+    {% endfor %}
+  </ul>
+</section>
+
+{% assign projects = site.projects | where_exp: "x", "x.status != 'past'" %}
+{% if projects.size > 0 %}
+<section class="wrap block">
+  <h2>Current projects</h2>
+  <ul class="project-grid">{% for pr in projects limit: 3 %}{% include project-card.html project=pr %}{% endfor %}</ul>
+  <p><a href="{{ '/projects/' | relative_url }}">All projects</a></p>
+</section>
+{% endif %}
+
+{% assign news = site.news | sort: "date" | reverse %}
+{% if news.size > 0 %}
+<section class="wrap block">
+  <h2>News</h2>
+  <ul class="news-list">{% for n in news limit: 3 %}{% include news-item.html item=n %}{% endfor %}</ul>
+  {% if news.size > 3 %}<p><a href="{{ '/news/' | relative_url }}">All news</a></p>{% endif %}
+</section>
+{% endif %}
+
+{% if leader %}
+<section class="wrap block leader-block">
+  <h2>Lab leader</h2>
+  <div class="leader">
+    {% include avatar.html person=leader variant="lg" %}
+    <div>
+      <p class="leader-name"><a href="{{ leader.url | relative_url }}">{{ leader.name }}</a></p>
+      <p>{{ leader.position }}</p>
+      {% if leader.short_bio %}<p>{{ leader.short_bio }}</p>{% endif %}
+      <p><a href="{{ '/people/' | relative_url }}">Meet the team</a></p>
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% assign pubs = site.publications | sort: "year", "last" | reverse %}
+{% if pubs.size > 0 %}
+<section class="wrap block">
+  <h2>Recent publications</h2>
+  <ul class="pub-list">{% for pub in pubs limit: 3 %}{% include pub-item.html pub=pub %}{% endfor %}</ul>
+  <p><a href="{{ '/publications/' | relative_url }}">All publications</a></p>
+</section>
+{% endif %}
